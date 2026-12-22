@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.blend binary
+*.bin binary
+*.task binary
+*.wasm binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+review/
+projects/
+workshop/public/
+*.blend[0-9]*
+workshop/blender/*.blend
+__pycache__/
+.env*
+*.log
+.DS_Store
