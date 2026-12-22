@@ -2,7 +2,7 @@
 
 Build a 3D VTuber with a coding agent, inspect it in Blender and rehearse in a browser.
 
-[Try Mimi online](https://mimi-studio-celeste-7n3k.ciphonn.chatgpt.site) · [日本語ガイド](docs/Mimi-Studio-Team-Guide-JA.pdf) · [English guide](docs/Mimi-Studio-Team-Guide.pdf) · [Editable Mimi](blender/Mimi.blend) · [Studio model](public/Mimi.glb)
+[Try Mimi online](https://mimi-studio-celeste-7n3k.ciphonn.chatgpt.site) · [日本語ガイド](docs/Mimi-Studio-Team-Guide-JA.pdf) · [English guide](docs/Mimi-Studio-Team-Guide.pdf) · [Download model ZIP](https://github.com/Ciphonn/mimi-studio/releases/download/mimi-model-v1/Mimi-Studio-Model.zip) · [Editable Mimi](blender/Mimi.blend) · [Studio model](public/Mimi.glb)
 
 ![Mimi's original concept alongside a Blender portrait study](docs/comparison.png)
 
@@ -40,4 +40,4 @@ For the rotatable inspection view, run `npm run view`. Drag to orbit, right-drag
 | Review Mimi’s face | [Expression angles](docs/Angles.jpg), [reference art](art/Mimi-concept-01.md), [four views](art/turnaround.md) |
 | Resume work | [Maintainer handoff](docs/handoff.md) and the specific project’s HANDOFF.md |
 
-The private repository includes large binary assets as regular Git files. No LFS setup or remote model download is required to run Mimi. Use a shallow clone. Keep the repository private and invite team members individually. Projects, recordings and test outputs stay local by default. See [third-party components](docs/components.md).
+This repository is public. Anyone can view or download it without signing in. Use a shallow clone to get the large model files. No Git LFS setup or separate model download is needed. Projects, recordings and test outputs stay local by default. See [third-party components](docs/components.md).

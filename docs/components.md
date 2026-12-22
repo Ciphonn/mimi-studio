@@ -1,6 +1,6 @@
 # Components and asset boundaries
 
-The private checkout contains Mimi’s project files and the runtime data used by Studio. It does not grant a general license to redistribute character art, talent material or third-party components. Keep the original notices with each dependency and confirm permissions before external distribution.
+The public repository contains Mimi’s project files and the runtime data used by Studio. It does not grant a general license to redistribute character art, talent material or third-party components. Keep the original notices with each dependency and confirm permissions before external distribution.
 
 | Component | Location and origin |
 |---|---|

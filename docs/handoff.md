@@ -16,7 +16,7 @@
 1. [Four strict costume tests fail](checks.md). Keep the sampled skirt drift, chain gap, skirt overlap and cuff swing cases in the next review. Start from the listed frames and recheck neighboring views.
 2. Validate real-device latency, rapid finger movement, hand crossing, side-on thumbs, subtle blinks and Japanese lip closure. Keep the setup and repeatable inputs separate from subjective visual approval.
 3. Before an SDK change, run the worker retry and camera-release tests. A stale Vite dependency once caused a worker request to fail while the stage remained visible. Keep startup failure messages distinct from renderer errors.
-4. The browser model, tracking and workflow are prototypes. There is no production sign-off. Keep the private workspace and public static site separate.
+4. The browser model, tracking and workflow are prototypes. There is no production sign-off. Keep local character projects and performer data out of both the public repository and the static site.
 
 ## Handoff for each new revision
 
