@@ -1,0 +1,14 @@
+<!doctype html><link rel="icon" href="/mimi.svg"><body style="margin:0;background:#bcabce"><canvas></canvas><script type=module>
+import {Avatar} from '/src/avatar.ts'
+import {restRig} from '/src/rig.ts'
+const p=new URLSearchParams(location.search)
+const actor=window.actor=new Avatar(document.querySelector('canvas'))
+await actor.load(p.get('model')||'/Mimi.glb')
+actor.bindPose=p.has("bind")
+window.pose=(rig={},yaw=0,span=60,cy=.38,pitch=0,frames=1)=>{
+  actor.yaw=yaw;actor.elevation=pitch
+  actor.setView(innerWidth,innerHeight,span,.5,cy)
+  for(let i=0;i<frames;i++)actor.draw(Object.assign(restRig(),rig),0,1/60,1)
+}
+pose()
+</script></body>

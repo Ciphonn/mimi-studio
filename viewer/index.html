@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimi Studio · Model review</title>
+<link rel="icon" href="/mimi.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px system-ui;color:#302845;background:linear-gradient(#efeafa,#ffefed);height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,label{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+header{padding:14px 3%;justify-content:space-between}
+header b{display:flex;gap:9px;align-items:center;font-size:18px}
+small{font-size:13px;color:#604f70}
+main{position:relative;min-height:0;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:multiply}
+footer{padding:12px 10px 20px}
+nav{gap:5px}
+button{background:white;border:1px solid #dbd0e2;padding:9px 14px;border-radius:20px;font:inherit;cursor:pointer;color:inherit}
+button:hover{border-color:#92426e}button[aria-pressed=true]{background:#392a54;color:#fff;border-color:#392a54}
+input{accent-color:#a22b63;max-width:96px}
+#msg{position:absolute;inset:35% 8% auto;text-align:center}
+[hidden]{display:none}
+@media(max-width:650px){header{justify-content:center;padding:8px}button{font-size:13px;padding:7px 10px}footer{padding:6px}small{font-size:12px}}
+</style>
+<header><b><img src="/mimi.svg" width="32" alt="">Mimi Studio <span id="name"></span></b><small>Drag to rotate · Scroll to zoom · Right-drag to pan</small></header>
+<main><canvas aria-label="Rotatable 3D model"></canvas><img hidden id="guide" alt=""><p id="msg" role="status">Opening the 3D model…</p></main>
+<footer>
+<nav aria-label="Camera">
+<button data-side="front">Front</button><button data-side="left">Left</button><button data-side="back">Back</button><button data-side="right">Right</button>
+</nav>
+<button id="clay" aria-pressed="false">Blue clay</button>
+<button id="zoom" aria-pressed="false">2×</button>
+<label hidden>Guide <input id="opacity" type="range" value="0" min="0" max="100"></label>
+<button id="reset">Reset</button>
+</footer>
+<script type="importmap">{"imports":{"three":"/build/three.module.js"}}</script>
+<script type="module" src="/main.js"></script>
+</html>

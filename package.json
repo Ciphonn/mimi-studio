@@ -1,0 +1,43 @@
+{
+  "name": "mimi-studio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito-sans": "^5.3.1",
+    "@fontsource-variable/quicksand": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "lucide": "^1.94.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.1.1",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node tools/test.mjs",
+    "test:browser": "node tools/test.mjs browser",
+    "test:blender": "node tools/blender.mjs check",
+    "test:mouth": "node --experimental-transform-types blender/controls.mjs && python3 blender/verify.py public/Mimi.glb",
+    "mimi:blend": "node tools/blender.mjs mimi",
+    "avatar": "node tools/avatar.mjs",
+    "view": "node tools/view.mjs",
+    "test:workflow": "node tests/workflow.mjs --blender && node tests/workflow.mjs --blender --rig",
+    "diagnose:costume": "node tools/diagnose.mjs",
+    "test:viewer": "node tests/viewer.mjs",
+    "workshop": "blender -b --factory-startup -t 4 --python-exit-code 1 -P workshop/blender/build.py",
+    "mimi:rebuild": "python3 workshop/rebuild.py",
+    "verify": "npm test && npm run test:blender && npm run test:mouth && npm run test:workflow && npm run test:browser"
+  }
+}

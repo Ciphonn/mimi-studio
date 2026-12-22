@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#b09aea"/>
+  <title>Mimi Studio · VTuber</title>
+  <link rel="icon" type="image/svg+xml" href="/mimi.svg"/>
+  <link rel="preload" href="/twilight.png" as="image"/>
+  <link rel="stylesheet" href="/src/style.css"/>
+</head>
+<body>
+  <canvas id="stage" aria-label="Mimi, an animated VTuber. Drag to position, scroll to zoom."></canvas>
+  <div id="loading" role="status" class="glass"><img src="/mimi.svg" alt="" width="62">Loading Mimi…</div>
+  <header>
+    <div class="brand"><img src="/mimi.svg" alt=""/>Mimi Studio</div>
+    <div class="utilities">
+      <button id="whole" class="glass" aria-pressed="false" disabled>Full model</button>
+      <button id="status" class="glass" data-panel="tracking"><i></i><span>Camera off</span></button>
+      <button class="glass round" data-panel="settings" aria-label="Settings" title="Settings"><b data-icon="Settings"></b></button>
+      <button id="expand" class="glass round" aria-label="Fullscreen" title="Fullscreen (F)"><b data-icon="Maximize"></b></button>
+    </div>
+  </header>
+  <div id="zoom" class="glass">
+    <button id="in" aria-label="Zoom in" title="Zoom in (+)"><b data-icon="Plus"></b></button>
+    <button id="center" aria-label="Reset framing" title="Reset framing (0)"><b data-icon="Scan"></b></button>
+    <button id="out" aria-label="Zoom out" title="Zoom out (−)"><b data-icon="Minus"></b></button>
+    <button id="rotate" data-panel="orbit" aria-label="Orbit camera" title="Orbit camera"><b data-icon="Rotate3D"></b></button>
+  </div>
+  <nav aria-label="Studio controls" class="glass">
+    <button data-panel="expressions"><b data-icon="Smile"></b>Expressions</button>
+    <button data-panel="background"><b data-icon="Image"></b>Background</button>
+    <button id="start" disabled><b data-icon="Video"></b><span>Start camera</span></button>
+    <button data-panel="tracking"><b data-icon="ScanFace"></b>Tracking</button>
+    <button id="photo" disabled title="Save PNG (S)"><b data-icon="Camera"></b>Snapshot</button>
+  </nav>
+  <aside id="panel" class="glass" hidden>
+    <div class="heading"><h2></h2><button aria-label="Close panel" id="close"><b data-icon="X"></b></button></div>
+    <section id="orbit" hidden>
+      <label for="angle">Camera angle<output for="angle">0°</output></label>
+      <input id="angle" type="range" min="-180" max="180" value="0">
+      <div id="views">
+        <button class="action" data-angle="90">Left</button>
+        <button class="action" data-angle="0">Front</button>
+        <button class="action" data-angle="-90">Right</button>
+        <button class="action" data-angle="180">Back</button>
+      </div>
+      <label>Show A-pose<input type="checkbox" id="bind" aria-describedby="bind-help"></label>
+      <label>Preview physics<input type="checkbox" id="rehearse" aria-describedby="bind-help"></label>
+      <p id="bind-help">Pause animation to inspect the 3D model.</p>
+    </section>
+    <section id="expressions" hidden>
+      <label for="strength">Preset strength<output for="strength"></output></label>
+      <input id="strength" type="range" min="0" max="100" value="100">
+      <label>Blush, tears and lip tremble<input id="effects" type="checkbox" checked></label>
+      <div class="grid" id="moods"></div>
+      <p>Natural follows your face. Keys 1–9 select the first nine poses.</p>
+    </section>
+    <section id="background" hidden>
+      <div class="grid" id="scenes"></div>
+      <label class="file"><b data-icon="Upload"></b>Import image<input type="file" accept="image/png,image/jpeg,image/webp" id="import"/></label>
+      <p>Transparent saves a PNG without a background.</p>
+    </section>
+    <section id="tracking" hidden>
+      <div class="channels"><span>Face</span><span>Body</span><span>Hands</span></div>
+      <p id="guidance">Start the camera and frame your head, shoulders and hands.</p>
+      <button id="calibrate" class="action"><b data-icon="Crosshair"></b>Calibrate neutral pose</button>
+      <label>Upper body<input type="checkbox" id="body" checked></label>
+      <label>Hand tracking<input type="checkbox" id="hands" checked></label>
+      <label for="sensitivity">Expression sensitivity<output for="sensitivity"></output></label>
+      <input aria-label="Expression sensitivity" id="sensitivity" type="range" min="40" max="200" value="100">
+      <label>Phoneme mic lip sync <input id="mic" type="checkbox"></label>
+      <p id="voice-status">Off · Use your voice for phoneme lip sync and camera for expression.</p>
+      <label for="voice-pitch">Voice pitch<select id="voice-pitch" class="compact"><option value="125">Low (125 Hz)</option><option value="165" selected>Mid (165 Hz)</option><option value="215">High (215 Hz)</option></select></label>
+      <button id="voice-cal" class="action" disabled>Calibrate room noise</button>
+      <div id="sounds" role="group" aria-label="Preview speech shapes">
+        <button data-sound="aa">A</button><button data-sound="E">E</button><button data-sound="I">I</button><button data-sound="O">O</button><button data-sound="U">U</button>
+        <button data-sound="RR">R</button><button data-sound="PP">M/B</button><button data-sound="FF">F/V</button><button data-sound="SS">S</button><button data-sound="CH">CH</button>
+      </div>
+      <label for="mouth">Mouth height<output for="mouth"></output></label>
+      <input aria-label="Mouth height" id="mouth" type="range" min="40" max="145" value="100">
+      <label for="mouth-width">Mouth width<output for="mouth-width"></output></label>
+      <input aria-label="Mouth width" id="mouth-width" type="range" min="40" max="160" value="100">
+      <p>Calibrate with relaxed, closed lips. Width adjusts how far the corners move from neutral.</p>
+      <label for="smoothing">Smoothing<output for="smoothing"></output></label>
+      <input aria-label="Smoothing" id="smoothing" type="range" min="0" max="100" value="40">
+    </section>
+    <section id="settings" hidden>
+      <label for="device">Camera</label>
+      <select id="device"><option value="">Default camera</option></select>
+      <label>Mirror input<input type="checkbox" id="mirror" checked></label>
+      <label>GPU acceleration<input type="checkbox" id="gpu" checked></label>
+      <label>Show camera preview<input type="checkbox" id="preview" checked></label>
+      <label>Idle animation<input type="checkbox" id="idle" checked></label>
+      <label for="physics">Secondary motion<output for="physics"></output></label>
+      <input aria-label="Secondary motion" id="physics" type="range" min="0" max="160" value="100">
+      <button class="action" id="hide"><b data-icon="EyeOff"></b>Hide controls (H)</button>
+      <p>Drag Mimi to move her. Press H or double-tap the stage to bring controls back.</p>
+      <p>Video and optional microphone audio are processed in this browser.</p>
+    </section>
+  </aside>
+  <aside id="monitor" aria-label="Camera tracking preview" hidden>
+    <div><video muted playsinline id="feed"></video><canvas aria-hidden="true"></canvas></div>
+    <footer><span data-track="face">Face</span><span data-track="body">Body</span><span data-track="hands">Hands</span></footer>
+  </aside>
+  <div role="status" id="toast" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
