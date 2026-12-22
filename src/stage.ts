@@ -1,3 +1,4 @@
+import {studioModel} from './model'
 import {Voice} from './voice'
 import {softScale} from './filters'
 import {liveDetail} from './live-detail'
@@ -131,7 +132,8 @@ export class Stage {
   }
   private detail?:(active:boolean)=>void
   async load(){
-    await this.avatar.load()
+    const url=await studioModel()
+    try { await this.avatar.load(url) } finally { if(url.startsWith('blob:'))URL.revokeObjectURL(url) }
     this.detail=await liveDetail(this.avatar.scene).catch(()=>undefined)
     const a=this.avatar
     a.setView(180,180,26,.5,.54)

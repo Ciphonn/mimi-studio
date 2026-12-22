@@ -1,3 +1,4 @@
+import {t,hardware} from './i18n'
 import type { Channel, Observation } from './landmarks.worker'
 import type { Capture } from './capture'
 import { probeGpuProfile } from './gpu'
@@ -54,7 +55,7 @@ export class Monitor {
     }
     capture.onTelemetry = () => {
       if (!this.perfEl) return
-      const parts: string[] = [this.capture.backendSummary]
+      const parts: string[] = [hardware(this.capture.backendSummary)]
       if (this.capture.fps > 0) parts.push(`${this.capture.fps}fps`)
       if (this.capture.faceLatencyMs > 0) parts.push(`${this.capture.faceLatencyMs}ms`)
       this.perfEl.textContent = parts.join(' ')
@@ -100,7 +101,7 @@ export class Monitor {
       const enabled = key === 'face' || (this.capture.enableBody && (key === 'body' || this.capture.enableHands))
       label.dataset.count = String(count)
       label.hidden = !enabled
-      if (key === 'hands') label.textContent = count === 1 ? '1 hand' : count === 2 ? '2 hands' : 'Hands'
+      if (key === 'hands') label.textContent = t(count === 1 ? '1 hand' : count === 2 ? '2 hands' : 'Hands')
     }
   }
 

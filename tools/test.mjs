@@ -10,7 +10,7 @@ for(const manifest of ['tracking','mimi']){
   }
 }
 console.log('Mimi and tracking assets verified')
-const cases=process.argv[2]==='browser' ? ['viewer','transients','retry','capture','performance --production','speech'] :
+const cases=process.argv[2]==='browser' ? ['viewer','language','transients','retry','capture','performance --production','speech'] :
   ['workflow','arms','arm-recovery','gloves','digits','drop','stops','pendulum','tracking-timing','performance-face','mouth-axes','articulation-test']
 for (const item of cases){
   const [test,...flags]=item.split(' ')

@@ -147,6 +147,13 @@ try {
 }
 
 async function checkControls(page) {
+  const input = await page.evaluateHandle(()=>document.querySelector('#feed').srcObject)
+  await page.click('[data-lang=ja]')
+  assert.equal(await page.innerText('#start'),'カメラ停止')
+  await page.click('[data-lang=en]')
+  assert.equal(await page.innerText('#start'),'Stop camera')
+  assert(await page.evaluate(stream=>stream.active && stream===document.querySelector('#feed').srcObject,input))
+  await input.dispose()
   await page.click('nav [data-panel=tracking]')
   await page.click('#body')
   assert(await page.isDisabled('#hands') && !await page.isChecked('#hands'))

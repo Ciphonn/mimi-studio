@@ -1,3 +1,4 @@
+import {t,japanese,languageControls,hardware} from './i18n'
 import {
   createElement, createIcons, Camera, Crosshair, EyeOff, Image as Landscape, Maximize,
   Minimize, Minus, Plus, Rotate3D, Scan, ScanFace, Settings, Smile, Upload, Video, VideoOff, X,
@@ -38,7 +39,8 @@ function notify(message:string) {
   clearTimeout(timer)
   const toast = byId('toast')
   toast.hidden = false
-  toast.textContent = message
+  toast.dataset.message=message
+  toast.textContent = t(message)
   timer = window.setTimeout(()=>toast.hidden=true,message.length>60?6000:2700)
 }
 
@@ -50,32 +52,33 @@ function status() {
   const badge = byId('status')
   if (mode!==badge.dataset.mode) {
     badge.dataset.mode = mode
-    badge.querySelector('span')!.textContent = {starting:'Starting…',search:'Searching',live:'Tracking',off:'Camera off'}[mode]
+    badge.querySelector('span')!.textContent = t({starting:'Starting…',search:'Searching',live:'Tracking',off:'Camera off'}[mode])
   }
   const active = [face,capture.body,capture.hands]
   channels.forEach((el,i)=>{
     const enabled = i===0 || (capture.enableBody && (i===1 || capture.enableHands))
     el.classList.toggle('active',active[i])
-    const state = !enabled?'Off':active[i]?'Tracking':live?'Searching':'Idle'
+    const state = t(!enabled?'Off':active[i]?'Tracking':live?'Searching':'Idle')
     el.title = state
     el.setAttribute('aria-label',el.textContent+' '+state)
   })
   button('calibrate').disabled = !face
-  const perfTag = live ? ` · ${capture.backendSummary}` + (capture.fps ? ` ${capture.fps} fps` : '') + (capture.faceLatencyMs ? ` (${capture.faceLatencyMs} ms)` : '') : ''
-  byId('guidance').textContent = pending ? 'Starting tracker (trying GPU acceleration first)…'
-    : !live ? 'Start the camera and frame your head, shoulders and hands.'
-    : !face ? 'Face the camera and check the lighting.' + perfTag
+  const perfTag = live ? ` · ${hardware(capture.backendSummary)}` + (capture.fps ? ` ${capture.fps} fps` : '') + (capture.faceLatencyMs ? ` (${capture.faceLatencyMs} ms)` : '') : ''
+  byId('guidance').textContent = pending ? t('Starting tracker (trying GPU acceleration first)…')
+    : !live ? t('Start the camera and frame your head, shoulders and hands.')
+    : !face ? t('Face the camera and check the lighting.') + perfTag
+    : japanese ? 'トラッキング中' + (capture.facePoints ? '・'+capture.facePoints+'点' : '') + perfTag + '。正面を向いて力を抜き、基準姿勢を設定してください。'
     : 'Tracking' + (capture.facePoints ? ' · ' + capture.facePoints + ' pts' : '') + perfTag + '. Look straight ahead and relax before calibrating.'
 }
 
 function updateCamera() {
   const on = pending || capture.running
   start.replaceChildren(createElement(on ? VideoOff : Video),document.createElement('span'))
-  start.querySelector('span')!.textContent = pending?'Cancel':on?'Stop camera':'Start camera'
+  start.querySelector('span')!.textContent = t(pending?'Cancel':on?'Stop camera':'Start camera')
   start.classList.toggle('on',on)
   device.disabled = pending
   input('bind').disabled = input('rehearse').disabled = !ready || on
-  byId('bind-help').textContent = on ? 'Stop the camera to use the pose previews.' : 'Use the A-pose for a still view or preview a wave and a weight shift.'
+  byId('bind-help').textContent = t(on ? 'Stop the camera to use the pose previews.' : 'Use the A-pose for a still view or preview a wave and a weight shift.')
   monitor.refresh()
   input('hands').disabled = !capture.enableBody
   input('hands').checked = capture.enableBody && capture.enableHands
@@ -87,8 +90,8 @@ async function listCameras() {
   try {
     const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput' && d.deviceId)
     const selected = device.value
-    device.replaceChildren(new Option('Default camera',''))
-    cameras.forEach((d,i)=>device.add(new Option(d.label || 'Camera '+(i+1),d.deviceId)))
+    device.replaceChildren(new Option(t('Default camera'),''))
+    cameras.forEach((d,i)=>device.add(new Option(d.label || t('Camera')+' '+(i+1),d.deviceId)))
     if (cameras.some(d=>d.deviceId===selected)) device.value = selected
   } catch {
     // Some browsers allow capture while suppressing device enumeration.
@@ -104,13 +107,13 @@ function stopMic(){
   mic.checked=false
   button('voice-cal').disabled=true
   for(const el of sounds)el.setAttribute('aria-pressed','false')
-  voiceStatus.textContent='Tap a shape to preview. Tap again to release.'
+  voiceStatus.textContent=t('Tap a shape to preview. Tap again to release.')
 }
 mic.onchange=async()=>{
   if(!mic.checked)return stopMic()
   clearBindPose()
   const request=++micRequest
-  voiceStatus.textContent='Allow microphone access for phoneme lip sync.'
+  voiceStatus.textContent=t('Allow microphone access for phoneme lip sync.')
   sounds.forEach(el=>el.setAttribute('aria-pressed','false'))
   try{
     stage.voice.setSpeakerPitch(Number(byId<HTMLSelectElement>('voice-pitch').value))
@@ -251,7 +254,7 @@ function openPanel(name='') {
     sounds.forEach(el=>el.setAttribute('aria-pressed','false'))
   }
   panel.hidden = !opened
-  panel.querySelector('h2')!.textContent = titles[opened]??''
+  panel.querySelector('h2')!.textContent = t(titles[opened]??'')
   for (const id of Object.keys(titles)) byId(id).hidden = opened!==id
   for (const trigger of toggles) {
     const selected = trigger.dataset.panel===opened
@@ -292,7 +295,7 @@ function tile(group:string,name:string,art:HTMLElement) {
   const el = document.createElement('button')
   el.value = name
   art.setAttribute('aria-hidden','true')
-  el.append(art,name)
+  el.append(art,t(name))
   el.onclick = ()=>choose(group,name)
   byId(group).append(el)
 }
@@ -345,7 +348,7 @@ button('expand').onclick = async ()=>{
 document.addEventListener('fullscreenchange',()=>{
   const el = button('expand')
   el.replaceChildren(createElement(document.fullscreenElement?Minimize:Maximize))
-  el.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen')
+  fullscreenLabel(el)
 })
 function hideControls() {
   openPanel()
@@ -389,7 +392,7 @@ async function launch() {
     stage.reset()
     setAngle(0)
     whole.setAttribute('aria-pressed',String(stage.fullView))
-    whole.textContent=stage.fullView?'Portrait':'Full model'
+    whole.textContent=t(stage.fullView?'Portrait':'Full model')
     if(stage.fullView && opened!=='orbit')openPanel('orbit')
     else if(!stage.fullView && opened==='orbit')openPanel()
   }
@@ -436,7 +439,7 @@ async function launch() {
     if (snapshotPending) saveSnapshot()
     const audio=stage.voice
     if(audio.preview||audio.active||!mic.checked){
-      const message=audio.preview?'Preview · '+audio.label+' · Tap again to release':audio.active?'Mic on · '+audio.label:'Tap a shape to preview. Tap again to release.'
+      const message=voiceMessage()
       if(voiceStatus.textContent!==message)voiceStatus.textContent=message
       byId('whole').parentElement!.classList.toggle('listening',audio.active)
     }
@@ -449,11 +452,43 @@ async function launch() {
   draw(performance.now())
   byId('loading').hidden = true
 }
+function fullscreenLabel(el:HTMLElement){
+  const label=document.fullscreenElement?'Exit fullscreen':'Fullscreen'
+  el.setAttribute('aria-label',t(label))
+  el.title=t(label+' (F)')
+}
+function voiceMessage(){
+  const audio=stage?.voice
+  if(audio?.preview)return t('Preview')+' · '+t(audio.label)+' · '+t('Tap again to release')
+  if(audio?.active)return t('Mic on')+' · '+t(audio.label)
+  if(mic.checked)return t('Allow microphone access for phoneme lip sync.')
+  return t('Tap a shape to preview. Tap again to release.')
+}
+languageControls(()=>{
+  for(const el of document.querySelectorAll<HTMLButtonElement>('#moods button,#scenes button')){
+    el.lastChild!.nodeValue=t(el.value)
+  }
+  panel.querySelector('h2')!.textContent=t(titles[opened]??'')
+  button('whole').textContent=t(stage?.fullView?'Portrait':'Full model')
+  fullscreenLabel(button('expand'))
+  delete byId('status').dataset.mode
+  voiceStatus.textContent=voiceMessage()
+  const toast=byId('toast')
+  if(toast.dataset.message)toast.textContent=t(toast.dataset.message)
+  const retry=byId('loading').querySelector('button')
+  if(retry){
+    retry.textContent=t('Try again')
+    byId('loading').firstChild!.nodeValue=t('Mimi could not load. Check WebGL 2 and hardware acceleration.')
+  }
+  if(device.options[0])device.options[0].textContent=t('Default camera')
+  if(opened==='settings')void listCameras()
+  updateCamera()
+})
 launch().catch(error=>{
   console.error(error)
   const retry = document.createElement('button')
   retry.className='action'
-  retry.textContent='Try again'
+  retry.textContent=t('Try again')
   retry.onclick=()=>location.reload()
-  byId('loading').replaceChildren('Mimi could not load. Check WebGL 2 and hardware acceleration.',retry)
+  byId('loading').replaceChildren(t('Mimi could not load. Check WebGL 2 and hardware acceleration.'),retry)
 })

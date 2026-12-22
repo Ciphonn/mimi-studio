@@ -13,7 +13,12 @@
   <canvas id="stage" aria-label="Mimi, an animated VTuber. Drag to position, scroll to zoom."></canvas>
   <div id="loading" role="status" class="glass"><img src="/mimi.svg" alt="" width="62">Loading Mimi…</div>
   <header>
-    <div class="brand"><img src="/mimi.svg" alt=""/>Mimi Studio</div>
+    <div class="identity"><div class="brand"><img src="/mimi.svg" alt=""/>Mimi Studio</div>
+      <div class="languages glass" role="group" aria-label="Language">
+        <button lang="en" data-lang="en" aria-pressed="true">English</button>
+        <button lang="ja" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
     <div class="utilities">
       <button id="whole" class="glass" aria-pressed="false" disabled>Full model</button>
       <button id="status" class="glass" data-panel="tracking"><i></i><span>Camera off</span></button>

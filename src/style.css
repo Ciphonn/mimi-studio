@@ -149,3 +149,32 @@ select.compact{width:auto;height:30px;font-size:13px;padding:0 8px}
 #monitor [data-count="0"]:before{background:transparent;border:1px solid currentColor;box-sizing:border-box}
 @media(max-width:710px),(max-height:480px){#monitor{top:68px;width:min(46vw,calc(32vh * var(--ratio,1.778)),218px)}#monitor footer{flex-wrap:wrap;gap:4px}#monitor span{gap:3px}}
 
+
+.identity,.languages{display:flex;align-items:center}
+.identity{gap:18px}
+.languages{padding:3px;border-radius:24px;pointer-events:auto;gap:2px}
+.languages button{border-radius:20px;min-height:32px;padding:0 12px;font-size:13px;font-weight:780;white-space:nowrap}
+.languages button[aria-pressed=true]{color:white;background:#684979}
+:lang(ja) .utilities.listening #status::after{content:'マイク'}
+html[lang=ja]{font-family:'Nunito Sans Variable','Hiragino Sans','Yu Gothic UI','Noto Sans JP','Meiryo',sans-serif}
+html[lang=ja] #panel p{line-height:1.65;line-break:strict}
+html[lang=ja] #panel label{gap:5px}
+html[lang=ja] input[type=checkbox]{flex:none}
+html[lang=ja] nav button{white-space:nowrap}
+@media(max-width:880px){
+  .identity{gap:8px}.brand{font-size:0;gap:0}.brand img{width:36px}
+  .languages button{padding:0 9px;font-size:12px;min-height:30px}
+}
+@media(max-width:575px){
+  .brand{display:none}.languages button{padding:0 8px}
+  header{left:10px;right:10px}
+  .utilities{gap:4px}#status{font-size:11px;padding:0 8px;gap:4px}
+  html[lang=ja] nav button{font-size:clamp(9px,2.65vw,11px)}
+  .utilities.listening #status::after{font-size:10px;padding:2px 4px}
+  #panel{max-height:calc(100dvh - 217px)}
+}
+@media(max-width:370px){
+  .languages button{font-size:11px;padding:0 5px}
+  #status{font-size:10px;padding:0 5px}
+  .utilities .round{width:32px}
+}
